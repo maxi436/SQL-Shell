@@ -13,6 +13,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="de">
+      <head>
+        <title>Chinook Database</title>
+      </head>
       <body>
         <SqlConsole/>
       </body>

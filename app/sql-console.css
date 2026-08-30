@@ -1,16 +1,49 @@
-*{
-    margin:0em;
-    padding:0em;
-    background:#000;
-    border:none;
-    color:#FFF;
-    text-align:left;
-    font-family:'Courier New', Courier, monospace;
+* {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    border: none;
+    color: #CCC;
+    text-align: left;
+    font-family: 'Courier New', Courier, monospace;
+    box-sizing: border-box;
+    font-size:1em;
+}
 
+body {
+    padding: 1%;
 }
-body{
-    padding:1%;
-}
-body *{
+
+input,
+textarea,
+button {
+    outline: none;
+    box-shadow: none;
     width:98%;
+}
+
+input:focus,
+textarea:focus,
+button:focus,
+input:focus-visible,
+textarea:focus-visible,
+button:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+input{
+    width:90%;
+    padding:0.5% 0%;
+    margin:1% 0%;
+    font-size:1em;
+    font-weight:bold;
+    border-left:solid 2px #888;
+    padding-left:1%;
+    color:#EEE;
+}
+
+th{
+    padding:1% 0%;
+    color:#DDD;
 }

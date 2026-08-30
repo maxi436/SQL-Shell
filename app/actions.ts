@@ -20,11 +20,16 @@ export async function executeSqlAction(_: SqlQueryState | undefined, formData: F
 
   const normalizedSql = sql.replace(/;\s*$/, '');
 
-  if (!/^(SELECT|WITH|PRAGMA|SHOW)\b/i.test(normalizedSql)) {
+  const sqlCommand = normalizedSql.trimStart().toUpperCase();
+  const allowedPrefixes = [
+    'SELECT', 'WITH', 'PRAGMA', 'SHOW'
+  ];
+
+  if (!allowedPrefixes.some((prefix) => sqlCommand.startsWith(prefix))) {
     return {
       columns: [],
       rows: [],
-      error: 'Nur SELECT-, WITH-, PRAGMA- oder SHOW-Abfragen sind erlaubt.',
+      error: 'Dieser SQL-Befehl ist nicht erlaubt.',
     };
   }
 
