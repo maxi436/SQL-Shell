@@ -1,4 +1,5 @@
 import './sql-console.css';
+import { SqlConsole } from './sql-console';
 
 export const metadata = {
   title: 'SQL Console',
@@ -12,7 +13,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="de">
-      <body>{children}</body>
+      <body>
+        <SqlConsole/>
+      </body>
     </html>
   );
 }

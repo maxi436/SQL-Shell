@@ -21,11 +21,6 @@ export function SqlConsole() {
 
   return (
     <form action={formAction} className="sql-console">
-      <div className="sql-editor-shell">
-        <div className="sql-editor-header">
-          <span>SQL Editor</span>
-        </div>
-
         <input
           id="sql"
           name="sql"
@@ -38,15 +33,14 @@ export function SqlConsole() {
             }
           }}
           className="sql-textarea"
-          placeholder="SELECT * FROM Todo;"
+          placeholder="..."
         />
-      </div>
 
       {state.error && <div className="sql-error">{state.error}</div>}
 
       {!state.error && state.columns.length > 0 && (
         <div className="sql-result">
-          <div style={{ overflowX: 'auto' }}>
+          <div>
             <table className="sql-table">
               <thead>
                 <tr>

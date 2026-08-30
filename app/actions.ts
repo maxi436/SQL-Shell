@@ -8,8 +8,11 @@ export type SqlQueryState = {
   error: string | null;
 };
 
+let history:string[] = [];
+
 export async function executeSqlAction(_: SqlQueryState | undefined, formData: FormData): Promise<SqlQueryState> {
   const sql = String(formData.get('sql') ?? '').trim();
+  history.push(sql);
 
   if (!sql) {
     return { columns: [], rows: [], error: 'Bitte gib einen SQL-Befehl ein.' };
