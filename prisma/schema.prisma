@@ -1,0 +1,16 @@
+datasource db {
+  provider = "sqlite"          // <-- Hier "sqlite" statt "postgresql" eintragen
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// Dein To-Do-Modell von oben:
+model Todo {
+  id        String   @id @default(cuid())
+  title     String
+  completed Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
